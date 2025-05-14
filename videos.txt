@@ -1,0 +1,14 @@
+f48JAytOObo
+TIqTWkR8cX4
+Gyg8pgES-6E
+9WeL1sz4BjM
+khEXKi5bxYU
+MieBlLblZxQ
+2wDhBLiXobE
+
+- [x] FaqDoc
+- [x] TechnicalDoc
+- [] overview 
+- [x] instalation
+- [] build from source
+- [] dependencies set up

@@ -1,0 +1,73 @@
+services:
+    app:
+        build:
+            context: .
+            dockerfile: ./docker/app/Dockerfile
+        ports:
+            - "${SERVER_PORT:-8000}:${SERVER_PORT:-8000}"
+        environment:
+            - CLIENT_PORT=${CLIENT_PORT}
+            - CLIENT_URL=${CLIENT_URL}
+            - SERVER_PORT=${SERVER_PORT}
+            - SERVER_URL=${SERVER_URL}
+            - DATABASE_URL=${DATABASE_URL}
+            - GOOGLE_CLIENT_ID=${GOOGLE_CLIENT_ID}
+            - GOOGLE_CLIENT_SECRET=${GOOGLE_CLIENT_SECRET}
+            - REDIRECT_URL=${REDIRECT_URL}
+            - JWT_SECRET=${JWT_SECRET}
+        volumes:
+            - ./:/app_data
+        restart: unless-stopped
+
+    db:
+        image: postgres:17-alpine
+        environment:
+            - POSTGRES_USER=${DB_USER:-postgres}
+            - POSTGRES_PASSWORD=${DB_PASSWORD:-postgres}
+            - POSTGRES_DB=${DB_NAME:-pemburu_komen_judol}
+        ports:
+            - "${DB_PORT:-5432}:5432"
+        volumes:
+            - postgres_data:/var/lib/postgresql/data
+        restart: unless-stopped
+
+    server:
+        build:
+            context: .
+            dockerfile: ./docker/server/Dockerfile
+        ports:
+            - "${SERVER_PORT:-8000}:${SERVER_PORT:-8000}"
+        environment:
+            - CLIENT_PORT=${CLIENT_PORT}
+            - CLIENT_URL=${CLIENT_URL}
+            - SERVER_PORT=${SERVER_PORT}
+            - SERVER_URL=${SERVER_URL}
+            - DATABASE_URL=${DATABASE_URL}
+            - GOOGLE_CLIENT_ID=${GOOGLE_CLIENT_ID}
+            - GOOGLE_CLIENT_SECRET=${GOOGLE_CLIENT_SECRET}
+            - REDIRECT_URL=${REDIRECT_URL}
+            - JWT_SECRET=${JWT_SECRET}
+        volumes:
+            - ./:/server_data
+        restart: unless-stopped
+
+    static:
+        build:
+            context: .
+            dockerfile: ./docker/static/Dockerfile
+        environment:
+            - CLIENT_PORT=${CLIENT_PORT}
+            - CLIENT_URL=${CLIENT_URL}
+            - SERVER_PORT=${SERVER_PORT}
+            - SERVER_URL=${SERVER_URL}
+        ports:
+            - "${STATIC_PORT:-9000}:${SERVER_PORT:-8000}"
+        volumes:
+            - ./:/static_data
+        restart: unless-stopped
+
+volumes:
+    app_data:
+    postgres_data:
+    server_data:
+    static_data:
